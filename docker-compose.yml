@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: dev-postgres-container
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: akash_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: dev-pgadmin-container
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: akashdasbd1234@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: mypassword
+    ports:
+      - "8081:80"
+    depends_on:
+      - postgres
+
+  mysql:
+    image: mysql:latest
+    container_name: dev-mysql-container
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: mypassword
+      MYSQL_DATABASE: akash_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  mysqladmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: dev-mysqladmin-container
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: mypassword
+    ports:
+      - "8082:80"
+    depends_on:
+      - mysql
+
+volumes:
+  postgres_data:
+  mysql_data:
